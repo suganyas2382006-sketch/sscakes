@@ -173,7 +173,7 @@ section{position:relative}
 #nav{
   position:fixed;
   top:0;left:0;right:0;
-  z-index:100;
+  z-index:120;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -184,10 +184,10 @@ section{position:relative}
   border-bottom:1px solid rgba(184,138,68,.12);
   transition:padding .55s var(--ease),background .55s var(--ease),border-color .55s var(--ease),box-shadow .55s var(--ease);
 }
-#nav.scrolled{
+#nav.scrolled,body.menu-open #nav{
   padding:clamp(11px, 1.4vw, 15px) 5vw;
   padding-top:max(clamp(11px, 1.4vw, 15px), env(safe-area-inset-top));
-  background:rgba(250,247,242,.95);
+  background:rgba(250,247,242,.96);
   backdrop-filter:blur(14px);
   border-color:rgba(184,138,68,.28);
   box-shadow:0 8px 28px rgba(43,33,53,.06);
@@ -203,7 +203,7 @@ section{position:relative}
   align-items:center;
   gap:10px;
   position:relative;
-  z-index:120;
+  z-index:125;
 }
 .logo::after{
   content:"";
@@ -241,9 +241,9 @@ section{position:relative}
   align-items:center;
   gap:8px;
   padding:9px 15px;
-  border:1px solid rgba(184,138,68,.5);
+  border:1px solid rgba(184,138,68,.55);
   border-radius:999px;
-  background:rgba(250,247,242,.92);
+  background:rgba(250,247,242,.95);
   backdrop-filter:blur(8px);
   font-size:var(--fs-ui);
   letter-spacing:.2em;
@@ -251,7 +251,7 @@ section{position:relative}
   font-weight:500;
   color:var(--ink);
   position:relative;
-  z-index:120;
+  z-index:125;
   transition:background .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease);
 }
 .menu-btn:hover,.menu-btn.is-open{
@@ -274,47 +274,71 @@ section{position:relative}
     inset:0;
     width:100vw;
     height:100dvh;
-    background:linear-gradient(175deg,#FAF7F2 0%,#F2ECE6 52%,#E6DFF0 100%);
+    background:
+      radial-gradient(circle at 82% 18%,rgba(216,206,230,.58) 0%,transparent 48%),
+      radial-gradient(circle at 15% 88%,rgba(184,138,68,.14) 0%,transparent 46%),
+      linear-gradient(175deg,#FAF7F2 0%,#F2ECE6 56%,#E6DFF0 100%);
     display:flex;
     flex-direction:column;
-    align-items:center;
+    align-items:stretch;
     justify-content:center;
-    gap:clamp(18px, 3.6vh, 30px);
+    gap:6px;
     opacity:0;
     visibility:hidden;
     pointer-events:none;
     transition:opacity .45s var(--ease),visibility .45s var(--ease);
-    z-index:110;
-    padding:88px 24px 36px;
+    z-index:105;
+    padding:84px 7vw 44px;
   }
   .mnav.open{
     opacity:1;
     visibility:visible;
     pointer-events:auto;
   }
+  .mnav-caption{
+    font-size:10px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:14px;
+    padding-bottom:12px;
+    border-bottom:1px solid rgba(184,138,68,.28);
+  }
   .mnav a{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
     font-family:'Playfair Display',serif;
-    font-size:clamp(1.55rem, 6vw, 2.15rem);
-    letter-spacing:.08em;
+    font-size:clamp(1.65rem, 6.6vw, 2.3rem);
+    letter-spacing:.04em;
     color:var(--ink);
-    position:relative;
-    padding:4px 12px;
-    transform:translateY(12px);
+    padding:12px 4px;
+    border-bottom:1px solid rgba(184,138,68,.18);
+    transform:translateY(14px);
     opacity:0;
-    transition:transform .45s var(--ease),opacity .45s var(--ease),color .3s var(--ease);
+    transition:transform .45s var(--ease),opacity .45s var(--ease),color .3s var(--ease),padding-left .35s var(--ease);
+  }
+  .mnav a .m-num{
+    font-family:Inter,sans-serif;
+    font-size:11px;
+    letter-spacing:.22em;
+    color:var(--gold);
+    font-weight:500;
   }
   .mnav.open a{transform:translateY(0);opacity:1}
-  .mnav a::after{
-    content:"";
-    display:block;
-    height:1px;
-    width:0;
-    margin:4px auto 0;
-    background:var(--gold);
-    transition:width .35s var(--ease);
+  .mnav a:hover{color:var(--gold);padding-left:10px}
+  .mnav-foot{
+    margin-top:20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--muted);
   }
-  .mnav a:hover{color:var(--gold)}
-  .mnav a:hover::after{width:100%}
 }
 
 /* hero */
@@ -618,11 +642,16 @@ footer{background:var(--lav);border-top:1px solid rgba(184,138,68,.25);padding:c
 </header>
 
 <nav class="mnav" id="mnav" aria-label="Mobile navigation">
-  <a href="#home">Home</a>
-  <a href="#collections">Collections</a>
-  <a href="#atelier">Atelier</a>
-  <a href="#story">Our Story</a>
-  <a href="#contact">Contact</a>
+  <div class="mnav-caption">Navigation</div>
+  <a href="#home"><span>Home</span><span class="m-num">01</span></a>
+  <a href="#collections"><span>Collections</span><span class="m-num">02</span></a>
+  <a href="#atelier"><span>Atelier</span><span class="m-num">03</span></a>
+  <a href="#story"><span>Our Story</span><span class="m-num">04</span></a>
+  <a href="#contact"><span>Contact</span><span class="m-num">05</span></a>
+  <div class="mnav-foot">
+    <span>SIVA CAKES</span>
+    <span>Haute Pâtisserie</span>
+  </div>
 </nav>
 
 <!-- 1. HERO -->
